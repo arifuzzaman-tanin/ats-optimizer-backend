@@ -48,6 +48,7 @@
       "ticketing",
       "support tickets",
       "ticket resolution",
+      "ticket triage",
       "case management",
       "case resolution",
       "managing tickets",
@@ -193,6 +194,8 @@
     "category": "customer_support",
     "aliases": [
       "technical documentation",
+      "documentation support",
+      "operational documentation",
       "architecture documentation",
       "architectural documentation",
       "user documentation",
@@ -258,7 +261,9 @@
       "cross functional coordination",
       "cross departmental collaboration",
       "multidisciplinary team collaboration",
-      "multidisciplinary engineering team"
+      "multidisciplinary engineering team",
+      "multidisciplinary delivery teams",
+      "multidisciplinary delivery team"
     ],
     "patterns": [
       "\\bbring (?:them|issues|patterns|feedback|insights) to product and engineering\\b",
@@ -500,8 +505,10 @@
     "aliases": [
       "stakeholder engagement",
       "stakeholder alignment",
-      "alignment across stakeholders"
-    ]
+      "alignment across stakeholders",
+      "stakeholder collaboration"
+    ],
+    "patterns": ["\\bcollaborat(?:e|es|ed|ing)[^.;]{0,100}\\bstakeholders?\\b"]
   },
   {
     "name": "project management",
@@ -517,7 +524,9 @@
       "agile methodologies",
       "agile development",
       "agile practices",
-      "agile environments"
+      "agile environments",
+      "agile delivery",
+      "agile delivery approaches"
     ],
     "contextual_aliases": [
       {
@@ -632,7 +641,8 @@
     "category": "business",
     "aliases": [
       "manage risks",
-      "managing risks"
+      "managing risks",
+      "risk and dependency management"
     ]
   },
   {
@@ -878,7 +888,7 @@
       "restful api",
       "restful apis"
     ],
-    "patterns": ["\\brest/websocket apis\\b", "\\brest and graphql apis\\b", "\\brest(?:ful)? and graphql api development\\b"]
+    "patterns": ["\\brest/websocket apis\\b", "\\brest and graphql apis\\b", "\\brest(?:ful)? and soap apis\\b", "\\brest(?:ful)? and graphql api development\\b"]
   },
   {
     "name": "software testing",
@@ -894,7 +904,7 @@
       "validation of fixes",
       "testing discipline"
     ],
-    "patterns": ["\\bimplementation, testing, and packaging\\b", "\\bimplementation, testing, and performance optimization\\b", "\\bverification and validation\\b"]
+    "patterns": ["\\bimplementation, testing, and packaging\\b", "\\bimplementation, testing, and performance optimization\\b", "\\bapplying software development,? platform,? testing,? data,? and technical standards\\b", "\\bverification and validation\\b"]
   },
   {
     "name": "unit testing",
@@ -1049,6 +1059,12 @@
     "aliases": ["software engineering", "application development", "developing software", "building production software", "production software development", "software development fundamentals"]
   },
   {
+    "name": "application maintenance",
+    "category": "technical",
+    "aliases": ["software maintenance", "platform maintenance", "ongoing application maintenance", "ongoing platform maintenance"],
+    "patterns": ["\\bsupport(?:ing)? ongoing maintenance\\b", "\\bdevelop(?:ing)? and maintain(?:ing)?[^.;]{0,50}\\b(?:applications?|platforms?)\\b"]
+  },
+  {
     "name": "web application development",
     "category": "technical",
     "aliases": ["web app development", "web applications", "web application architecture"],
@@ -1069,7 +1085,7 @@
   {
     "name": "software architecture",
     "category": "technical",
-    "aliases": ["software architectures", "application architecture", "application architect", "system architecture", "backend architecture", "modern backend architecture", "software design and architecture", "architectural decisions", "architecture decisions", "architecture and design decisions", "modern architecture principles", "solutions architect", "solution architect", "solution architecture", "solutions architecture", "architecture strategy", "architecture frameworks", "azure architecture"],
+    "aliases": ["software architectures", "application architecture", "application architect", "system architecture", "backend architecture", "modern backend architecture", "software design and architecture", "architectural decisions", "architecture decisions", "architecture and design decisions", "modern architecture principles", "solutions architect", "solution architect", "solution architecture", "solutions architecture", "multi-tier architecture", "multi-tier application architecture", "architecture strategy", "architecture frameworks", "azure architecture"],
     "patterns": ["\\barchitectural discussions? and decisions?\\b", "\\bdesign the architecture for (?:a |an )?(?:new )?(?:multi[ -]tenant )?(?:saas|cloud|software) (?:product|platform|system)\\b"]
   },
   {
@@ -1086,12 +1102,12 @@
   {
     "name": "software development lifecycle",
     "category": "technical",
-    "aliases": ["software development life cycle", "software lifecycle", "development lifecycle", "sdlc", "full lifecycle"]
+    "aliases": ["software development life cycle", "software lifecycle", "development lifecycle", "platform lifecycle", "sdlc", "full lifecycle"]
   },
   {
     "name": "requirements analysis",
     "category": "business",
-    "aliases": ["requirements gathering", "requirements engineering", "feature request definition", "clarify requirements", "clarifying requirements", "analyze requirements", "analysing requirements", "analyzing requirements"],
+    "aliases": ["requirements gathering", "requirements engineering", "feature request definition", "clarify requirements", "clarifying requirements", "analyze requirements", "analysing requirements", "analyzing requirements", "assessing technical requirements", "technical requirements analysis"],
     "patterns": ["\\bturn(?:ing)? high[ -]level requirements into product enhancements\\b", "\\btranslat(?:e|es|ing) customer issues[^.;]{0,100}\\bfeature requests?\\b", "\\btranslat(?:e|es|ed|ing) requirements into technical designs?\\b"]
   },
   {
@@ -1120,8 +1136,24 @@
   {
     "name": "technical communication",
     "category": "interpersonal",
-    "aliases": ["technical communications", "communicating technical ideas", "technical communication skills", "communicate architectural decisions", "communicating architectural decisions"],
-    "patterns": ["\\btechnical communication of (?:ideas|designs?|solutions)\\b", "\\bcommunicat(?:e|es|ed|ing) complex technical concepts?[^.;]{0,40}\\bnon-technical stakeholders?\\b", "\\bcommunicat(?:e|es|ed|ing) technical decisions? through (?:documentation|walkthroughs?|discussions?)\\b"]
+    "aliases": ["technical communications", "communicating technical ideas", "technical communication skills", "communicate technical information clearly", "communicating technical information clearly", "communicate architectural decisions", "communicating architectural decisions"],
+    "patterns": ["\\btechnical communication of (?:ideas|designs?|solutions)\\b", "\\bcommunicat(?:e|es|ed|ing) complex technical concepts?[^.;]{0,40}\\bnon-technical stakeholders?\\b", "\\bcommunicat(?:e|es|ed|ing) technical (?:information|decisions?)[^.;]{0,50}\\bclearly\\b", "\\bcommunicat(?:e|es|ed|ing) technical decisions? through (?:documentation|walkthroughs?|discussions?)\\b"]
+  },
+  {
+    "name": "professional judgment",
+    "category": "interpersonal",
+    "aliases": ["professional judgement", "sound judgment", "sound judgement"],
+    "patterns": ["\\bstrong troubleshooting,? judgment,? teamwork,? and delivery support skills\\b", "\\bstrong troubleshooting,? judgement,? teamwork,? and delivery support skills\\b"]
+  },
+  {
+    "name": "service design",
+    "category": "business",
+    "aliases": ["service design concepts", "service design principles"]
+  },
+  {
+    "name": "human-centered design",
+    "category": "business",
+    "aliases": ["human-centred design", "human centered design", "human centred design", "human-centred design concepts", "human-centered design concepts", "hcd"]
   },
   {
     "name": "analytical skills",
@@ -1143,7 +1175,7 @@
   {
     "name": "ai-assisted software development",
     "category": "technical",
-    "aliases": ["ai-assisted coding", "ai assisted coding", "ai-assisted development", "ai coding tools", "ai-assisted tools", "ai-augmented delivery", "ai-driven development", "ai driven development", "ai-first development", "ai-first engineering"],
+    "aliases": ["ai-assisted coding", "ai assisted coding", "ai-assisted development", "ai coding tools", "ai-assisted tools", "ai-enabled tools", "ai enabled tools", "ai-augmented delivery", "ai-driven development", "ai driven development", "ai-first development", "ai-first engineering"],
     "patterns": ["\\b(?:leverage|leveraging|use|using|integrate|integrating)[^.;]{0,40}\\b(?:ai|genai|generative ai)[^.;]{0,140}\\b(?:engineering productivity|code generation|debugging|code reviews?|documentation|development workflows?)\\b"]
   },
   {
@@ -1197,13 +1229,13 @@
   {
     "name": "production support",
     "category": "technical",
-    "aliases": ["support production systems", "production systems support", "supporting customers directly during production incidents", "production support rotation", "production support rotations"],
-    "patterns": ["\\bdiagnos(?:e|ing) and resolv(?:e|ing) production issues\\b", "\\btroubleshoot(?:ing)? (?:complex )?production issues\\b", "\\bsupport(?:ing)? the software (?:you|we|they) deliver\\b"]
+    "aliases": ["support production systems", "production systems support", "operational support", "platform operational support", "supporting customers directly during production incidents", "production support rotation", "production support rotations"],
+    "patterns": ["\\bdiagnos(?:e|ing) and resolv(?:e|ing) production issues\\b", "\\btroubleshoot(?:ing)? (?:complex )?production issues\\b", "\\bsupport(?:ing)? the software (?:you|we|they) deliver\\b", "\\btroubleshoot(?:ing)? (?:high[ -]priority )?customer issues[^.;]{0,100}\\blive production environments?\\b"]
   },
   {
     "name": "software deployment",
     "category": "technical",
-    "aliases": ["application deployment", "deploying software", "deploying applications", "production deployment", "production deployments"],
+    "aliases": ["application deployment", "deploying software", "deploying applications", "production deployment", "production deployments", "automated deployment pipeline", "automated deployment pipelines"],
     "patterns": ["\\b(?:deploying|deployment)(?:,| and) (?:monitoring|supporting|providing support)\\b"]
   },
   {
@@ -1242,12 +1274,14 @@
   {
     "name": "database schema design",
     "category": "technical",
-    "aliases": ["schema design", "database design", "data design"]
+    "aliases": ["schema design", "database design", "data design"],
+    "patterns": ["\\bdesign(?:ing|ed)? normalized database schemas?\\b"]
   },
   {
     "name": "query performance optimization",
     "category": "technical",
-    "aliases": ["query performance", "query optimization", "query optimisation", "database performance tuning"]
+    "aliases": ["query performance", "query optimization", "query optimisation", "query tuning", "database performance tuning"],
+    "patterns": ["\\boptimi[sz](?:e|ing|ed) complex (?:sql |join )?queries\\b", "\\bdebug(?:ging|ged)? slow orm queries\\b"]
   },
   {
     "name": "monitoring",
@@ -1272,19 +1306,19 @@
   {
     "name": "incident response",
     "category": "technical",
-    "aliases": ["incident management", "production incident response", "production incidents"]
+    "aliases": ["incident management", "incident resolution", "resolution of incidents", "production incident response", "production incidents"]
   },
   {
     "name": "debugging",
     "category": "technical",
-    "aliases": ["software debugging", "debug software", "debug complex issues", "debug defects", "debugging defects"],
+    "aliases": ["software debugging", "debug software", "debug complex issues", "debug defects", "debugging defects", "defect fixes", "fixing defects", "defect resolution"],
     "patterns": ["\\btroubleshoot,? debug,? and fix defects\\b"]
   },
   {
     "name": "automated testing",
     "category": "technical",
     "aliases": ["automation testing", "automated tests", "test automation"],
-    "patterns": ["\\bautomated (?:unit|functional|integration)(?:[^.;]{0,40})? tests?\\b"]
+    "patterns": ["\\bautomated (?:unit|functional|integration)(?:[^.;]{0,40})? tests?\\b", "\\bautomat(?:e|es|ed|ing) testing\\b"]
   },
   {
     "name": "cypress",
@@ -1395,7 +1429,8 @@
   {
     "name": "asynchronous programming",
     "category": "technical",
-    "aliases": ["async programming", "asynchronous development", "async i/o", "asynchronous i/o", "event loops"]
+    "aliases": ["async programming", "asynchronous development", "async i/o", "asynchronous i/o", "event loops"],
+    "patterns": ["\\b(?:writing|building|developing) asynchronous background jobs\\b"]
   },
   {
     "name": "state management",
@@ -1433,8 +1468,8 @@
   {
     "name": "performance optimization",
     "category": "technical",
-    "aliases": ["performance optimisation", "performance tuning", "application performance optimization", "application performance optimisation"],
-    "patterns": ["\\bhigh[ -]performance (?:distributed )?systems?\\b", "\\bperformance profiling,? and optimi[sz]ation\\b", "\\bdesign(?:ing)? (?:robust,? )?performant(?:,? and secure)? solutions?\\b"]
+    "aliases": ["performance optimisation", "performance tuning", "application performance optimization", "application performance optimisation", "code optimization", "code optimisation", "api performance optimization", "api response optimization", "data pipeline optimization", "latency reduction"],
+    "patterns": ["\\bhigh[ -]performance (?:distributed )?systems?\\b", "\\bperformance profiling,? and optimi[sz]ation\\b", "\\bdesign(?:ing)? (?:robust,? )?performant(?:,? and secure)? solutions?\\b", "\\b(?:diagnos(?:e|ing)|resolv(?:e|ing)|identify(?:ing)?) [^.;]{0,80}performance bottlenecks?\\b"]
   },
   {
     "name": "memory optimization",
@@ -1451,7 +1486,7 @@
       "mentor junior developers", "mentoring junior developers", "mentored junior developers",
       "mentor junior analysts", "mentoring junior analysts", "mentored junior analysts", "technical guidance"
     ],
-    "patterns": ["\\bmentorship to (?:intermediate|mid[ -]level|junior|senior)(?: and (?:intermediate|mid[ -]level|junior|senior))? (?:developers?|engineers?)\\b", "\\bmentor(?:ing)? teammates?\\b", "\\bmentor(?:ing)? and support(?:ing)? (?:other )?engineers?\\b"]
+    "patterns": ["\\bmentorship to (?:intermediate|mid[ -]level|junior|senior)(?: and (?:intermediate|mid[ -]level|junior|senior))? (?:developers?|engineers?)\\b", "\\bmentor(?:ing)? teammates?\\b", "\\bmentor(?:ing)? and support(?:ing)? (?:other )?engineers?\\b", "\\bknowledge sharing,? mentoring,? and (?:formal or informal )?training\\b"]
   },
   {
     "name": "software development best practices",
@@ -1522,7 +1557,7 @@
   {
     "name": "data synchronization",
     "category": "technical",
-    "aliases": ["data synchronisation", "sync mechanisms", "synchronization mechanisms", "synchronisation mechanisms"]
+    "aliases": ["data synchronisation", "data sync", "real-time data sync", "real time data sync", "sync mechanisms", "synchronization mechanisms", "synchronisation mechanisms"]
   },
   {
     "name": "websocket",
@@ -1615,7 +1650,7 @@
   {
     "name": "distributed systems",
     "category": "technical",
-    "aliases": ["distributed system", "distributed systems engineering", "distributed systems engineer", "distributed services"]
+    "aliases": ["distributed system", "distributed systems engineering", "distributed systems engineer", "distributed services", "distributed application architecture", "distributed applications"]
   },
   {
     "name": "request routing",
@@ -1678,7 +1713,7 @@
     "name": "systems integration",
     "category": "technical",
     "aliases": ["system integration", "software integration", "complex integration", "platform integration", "application integration", "third-party integration", "third party integration"],
-    "patterns": ["\\bintegrat(?:e|es|ed|ing) third-party [^.;]{0,50}(?:components|software)\\b", "\\bintegrat(?:e|es|ed|ing) applications?\\b"]
+    "patterns": ["\\bintegrat(?:e|es|ed|ing) third-party [^.;]{0,50}(?:components|software)\\b", "\\bintegrat(?:e|es|ed|ing) applications?\\b", "\\bthird-party (?:rest|graphql|rest/graphql) apis?\\b", "\\bautomated integration pipelines?\\b"]
   },
   {
     "name": "systems engineering",
@@ -1715,7 +1750,7 @@
   {
     "name": "software reliability",
     "category": "technical",
-    "aliases": ["application reliability", "application stability", "software stability", "product stability", "performance and stability", "reliability practices"],
+    "aliases": ["application reliability", "application stability", "software stability", "product stability", "production reliability", "performance and stability", "reliability practices"],
     "patterns": ["\\b(?:service|software|system|connector)[^.;]{0,180}\\breliable\\b", "\\b(?:systems?|services?)[^.;]{0,100}\\breliability\\b", "\\bhas to be reliable\\b", "\\bimprov(?:e|es|ed|ing) (?:its|the software(?:'s)?) reliability\\b"]
   },
   {
@@ -1736,13 +1771,13 @@
   {
     "name": "backend software development",
     "category": "technical",
-    "aliases": ["backend software engineering", "backend development", "backend engineering", "server-side application development", "server side application development", "server-side development", "server side development"],
-    "patterns": ["\\b(?:build|building|develop|developing|maintain|maintaining)[^.;]{0,50}\\bbackend components?\\b"]
+    "aliases": ["backend software engineering", "backend development", "back-end development", "backend engineering", "back-end engineering", "server-side application development", "server side application development", "server-side development", "server side development"],
+    "patterns": ["\\b(?:build|building|develop|developing|maintain|maintaining)[^.;]{0,80}\\bback[ -]?end (?:platform )?(?:components?|services?)\\b"]
   },
   {
     "name": "computer science fundamentals",
     "category": "technical",
-    "aliases": ["computer science foundation", "computer science foundations"]
+    "aliases": ["computer science foundation", "computer science foundations", "computer science principles", "computing science principles"]
   },
   {
     "name": "data structures",
@@ -1759,7 +1794,7 @@
     "name": "enterprise application development",
     "category": "technical",
     "aliases": ["enterprise-scale application development", "enterprise scale application development"],
-    "patterns": ["\\bdeveloping and supporting enterprise[ -]scale applications\\b"]
+    "patterns": ["\\bdeveloping and supporting enterprise[ -]scale applications\\b", "\\bdevelop(?:ing)? and maintain(?:ing)?[^.;]{0,100}\\blarge[ -]scale enterprise environments?\\b"]
   },
   {
     "name": "product roadmap planning",
@@ -2200,7 +2235,7 @@
   {
     "name": "data governance",
     "category": "business",
-    "aliases": ["data governance practices", "data governance principles", "data lineage", "metadata management"]
+    "aliases": ["data governance practices", "data governance principles", "metadata management"]
   },
   {
     "name": "role-based access control",
@@ -2775,7 +2810,7 @@
   {
     "name": "vulnerability management",
     "category": "technical",
-    "aliases": ["vulnerability scanning", "security scanning", "container scanning"]
+    "aliases": ["vulnerability scanning", "vulnerability remediation", "security vulnerability remediation", "security scanning", "container scanning"]
   },
   {
     "name": "argocd",
@@ -3096,6 +3131,11 @@
     "patterns": ["\\bwhat customer data may enter (?:a|the) prompt\\b"]
   },
   {
+    "name": "financial management systems",
+    "category": "domain",
+    "aliases": ["financial management system", "financial systems", "finance management systems"]
+  },
+  {
     "name": "code provenance",
     "category": "technical",
     "aliases": ["software provenance", "source code provenance", "generated code provenance"],
@@ -3140,7 +3180,7 @@
     "aliases": ["regression tests", "manual regression testing"],
     "patterns": ["\\bregression(?=\\s*(?:(?:,|/)\\s*(?:and\\s+)?|and\\s+)(?:end[ -]to[ -]end|e2e|automated)\\b)", "\\b(?:testing|integration) and regression risks?\\b"]
   },
-  {"name": "defect management", "category": "technical", "aliases": ["defect tracking", "bug tracking", "manage defects"]},
+  {"name": "defect management", "category": "technical", "aliases": ["defect tracking", "bug tracking", "manage defects", "coordinating defect resolution", "resolution of defects"], "patterns": ["\\bcoordinat(?:e|es|ed|ing)[^.;]{0,80}\\bresolution of incidents and defects\\b"]},
   {"name": "bug triage", "category": "technical", "aliases": ["defect triage", "issue triage", "triaging bugs", "triaging defects"]},
   {"name": "test planning", "category": "technical", "aliases": ["test plans", "testing plans", "risk-based test plans"]},
   {"name": "test case design", "category": "technical", "aliases": ["test case development", "test scenario design", "tests design", "test scenarios", "testable scenarios"]},
@@ -3196,7 +3236,7 @@
   },
   {"name": "test automation frameworks", "category": "technical", "aliases": ["test automation framework", "automated test frameworks", "automation frameworks"]},
   {"name": "ai-driven testing", "category": "technical", "aliases": ["ai driven testing", "ai-powered testing", "ai powered testing", "ai testing"]},
-  {"name": "automated test generation", "category": "technical", "aliases": ["test case generation", "test-case generation", "ai test generation", "automated test creation"]},
+  {"name": "automated test generation", "category": "technical", "aliases": ["test generation", "test case generation", "test-case generation", "ai test generation", "automated test creation"]},
   {"name": "defect analysis", "category": "technical", "aliases": ["defect analytics", "bug analysis", "ai-driven defect analysis", "ai driven defect analysis"]},
   {"name": "test analysis", "category": "technical", "aliases": ["automated test analysis", "test result analysis", "test results analysis"]},
   {"name": "test automation optimization", "category": "technical", "aliases": ["automation optimization", "automation optimisation", "test automation optimisation"]},
@@ -3267,7 +3307,7 @@
   {"name": "resource management", "category": "business", "aliases": ["resource allocation", "resource planning", "resource forecasts"]},
   {"name": "scope management", "category": "business", "aliases": ["project scope", "scope control"]},
   {"name": "schedule management", "category": "business", "aliases": ["project scheduling", "project schedules", "schedule control"]},
-  {"name": "vendor management", "category": "business", "aliases": ["vendor coordination", "supplier management", "third-party vendor management"]},
+  {"name": "vendor management", "category": "business", "aliases": ["vendor coordination", "vendor collaboration", "supplier management", "third-party vendor management"], "patterns": ["\\bcollaborat(?:e|es|ed|ing)[^.;]{0,100}\\bvendors?\\b"]},
   {"name": "change management", "category": "business", "aliases": ["organizational change management", "change control", "change requests"]},
   {"name": "project governance", "category": "business", "aliases": ["program governance", "governance meetings", "governance forums"]},
   {"name": "dependency management", "category": "business", "aliases": ["dependency tracking", "managing dependencies", "identify dependencies", "identifying dependencies"]},
@@ -3347,6 +3387,85 @@
   {"name": "financial planning and analysis", "category": "business", "aliases": ["fp&a", "financial planning & analysis"]},
   {"name": "scenario analysis", "category": "analysis", "aliases": ["financial scenario analysis", "scenario modeling", "scenario modelling"]},
   {"name": "power query", "category": "tool", "aliases": ["microsoft power query"]},
+  {
+    "name": "customer-centered design",
+    "category": "business",
+    "aliases": ["customer centred design", "customer-centered solution design", "customer centred solution design"]
+  },
+  {
+    "name": "customer-centered problem solving",
+    "category": "business",
+    "aliases": ["customer centred problem solving", "customer-driven problem solving"]
+  },
+  {
+    "name": "data privacy",
+    "category": "technical",
+    "aliases": ["privacy engineering", "privacy practices", "privacy by design", "safeguarding sensitive information", "protecting sensitive information"],
+    "contextual_aliases": [
+      {"aliases": ["privacy"], "context": "\\b(?:security|secure|data|customer|company|information|access controls?|cybersecurity|sdlc)\\b"}
+    ]
+  },
+  {
+    "name": "access control",
+    "category": "technical",
+    "aliases": ["access controls", "authorization controls", "authorisation controls"]
+  },
+  {
+    "name": "ai agents",
+    "category": "technical",
+    "aliases": ["ai agent", "artificial intelligence agents", "artificial intelligence agent"]
+  },
+  {
+    "name": "ai skill development",
+    "category": "technical",
+    "aliases": ["reusable ai skills", "reusable ai skill building", "ai skill building"]
+  },
+  {
+    "name": "code generation",
+    "category": "technical",
+    "aliases": ["ai code generation", "automated code generation"]
+  },
+  {
+    "name": "automated code review",
+    "category": "technical",
+    "aliases": ["ai-assisted code review", "ai assisted code review", "ai code review"]
+  },
+  {
+    "name": "medallion architecture",
+    "category": "technical",
+    "aliases": ["medallion data architecture", "bronze silver gold architecture"]
+  },
+  {
+    "name": "data lineage",
+    "category": "technical",
+    "aliases": ["end-to-end data lineage", "end to end data lineage", "data provenance tracking"]
+  },
+  {
+    "name": "data mapping",
+    "category": "technical",
+    "aliases": ["data mappings", "source-to-target mapping", "source to target mapping"]
+  },
+  {
+    "name": "data dictionary",
+    "category": "technical",
+    "aliases": ["data dictionaries", "business data dictionary"]
+  },
+  {
+    "name": "media asset management",
+    "category": "technical",
+    "aliases": ["media file management", "image repository management", "image repositories"]
+  },
+  {
+    "name": "content tagging",
+    "category": "technical",
+    "aliases": ["content tags", "media tagging", "image tagging", "metadata tagging"]
+  },
+  {
+    "name": "media validation",
+    "category": "technical",
+    "aliases": ["media file validation", "image validation", "automated media validation"],
+    "patterns": ["\\bautomatically validat(?:e|es|ed|ing) (?:media|image) files?\\b"]
+  },
   {
     "name": "enterprise resource planning",
     "category": "business",
@@ -7826,7 +7945,8 @@
   },
   {
     "name": "nosql",
-    "category": "databases"
+    "category": "databases",
+    "aliases": ["non-relational databases", "nonrelational databases", "alternative database technologies", "alternative database models"]
   },
   {
     "name": "object-oriented database",
@@ -12408,8 +12528,9 @@
     "category": "middleware_os_system_software"
   },
   {
-    "name": "sdd",
-    "category": "middleware_os_system_software"
+    "name": "spec-driven development",
+    "category": "technical",
+    "aliases": ["spec driven development", "sdd"]
   },
   {
     "name": "sdsf",
@@ -13019,7 +13140,7 @@
   {
     "name": "cloud native",
     "category": "methods_and_standards",
-    "aliases": ["cloud-native development", "cloud native development", "cloud-native application development", "cloud native application development", "cloud-native systems", "cloud native systems", "cloud-native solutions", "cloud native solutions"]
+    "aliases": ["cloud-native development", "cloud native development", "cloud-native application development", "cloud native application development", "cloud-native applications", "cloud native applications", "azure-native application", "azure-native applications", "azure native application", "azure native applications", "cloud-native systems", "cloud native systems", "cloud-native solutions", "cloud native solutions"]
   },
   {
     "name": "component test",
@@ -13036,7 +13157,7 @@
   {
     "name": "containerization",
     "category": "methods_and_standards",
-    "aliases": ["containerisation", "containers", "containerized applications", "containerized application environments", "containerised applications", "containerised application environments", "containerized deployments", "containerised deployments", "containerized services", "containerised services", "container-based deployment", "container based deployment", "container-based deployment pipelines", "container based deployment pipelines"]
+    "aliases": ["containerisation", "containers", "containerized environments", "containerised environments", "containerized applications", "containerized application environments", "containerised applications", "containerised application environments", "containerized deployments", "containerised deployments", "containerized services", "containerised services", "container-based deployment", "container based deployment", "container-based deployment pipelines", "container based deployment pipelines"]
   },
   {
     "name": "continuous delivery pipeline",
@@ -20188,7 +20309,9 @@
   },
   {
     "name": "relational database operations",
-    "category": "working_areas"
+    "category": "working_areas",
+    "aliases": ["relational database maintenance"],
+    "patterns": ["\\b(?:design|designing),? quer(?:y|ying),? and maintain(?:ing)? relational databases?\\b"]
   },
   {
     "name": "container orchestration",
@@ -20942,13 +21065,13 @@
     "contextual_aliases": [
       {"aliases": ["scalability"], "context": "\\b(?:applications?|software|systems?|services?|cloud)\\b"}
     ],
-    "patterns": ["\\bscalable[^.;]{0,60}\\bapplications?\\b", "\\bscalable[^.;]{0,60}\\b(?:saas )?products?\\b", "\\b(?:highly )?scalable[^.;]{0,60}\\bdistributed systems?\\b", "\\b(?:services?|systems?|applications?)[^.;]{0,50}\\bscale with demand\\b", "\\b(?:design|implement|build|building)[^.;]{0,50}\\bscalable,? (?:and )?(?:resilient )?(?:software )?solutions?\\b", "\\bdefine patterns? for (?:multi[ -]tenancy|multi[ -]tenant)[^.;]{0,80}\\bscalability\\b"]
+    "patterns": ["\\bscalable[^.;]{0,60}\\bapplications?\\b", "\\bscalable[^.;]{0,60}\\b(?:saas )?products?\\b", "\\bscalable[^.;]{0,40}\\b(?:technical )?solutions?\\b", "\\b(?:highly )?scalable[^.;]{0,60}\\bdistributed systems?\\b", "\\b(?:services?|systems?|applications?)[^.;]{0,50}\\bscale with demand\\b", "\\b(?:design|implement|build|building)[^.;]{0,50}\\bscalable,? (?:and )?(?:resilient )?(?:software )?solutions?\\b", "\\bdefine patterns? for (?:multi[ -]tenancy|multi[ -]tenant)[^.;]{0,80}\\bscalability\\b"]
   },
   {
     "name": "software maintainability",
     "category": "technical",
-    "aliases": ["maintainable software", "maintainable applications", "maintainable application", "long-term maintainability", "long term maintainability"],
-    "patterns": ["\\bmaintainable[^.;]{0,60}\\bapplications?\\b"]
+    "aliases": ["maintainable software", "maintainable applications", "maintainable application", "maintainable solutions", "maintainable solution", "long-term maintainability", "long term maintainability"],
+    "patterns": ["\\bmaintainable[^.;]{0,60}\\b(?:applications?|solutions?)\\b"]
   },
   {
     "name": "test environment management",
@@ -21213,7 +21336,7 @@
     "name": "frontend software development",
     "category": "technical",
     "aliases": ["frontend development", "front-end development", "frontend engineering", "front-end engineering"],
-    "patterns": ["\\b(?:write|writing|build|building|develop|developing)[^.;]{0,50}\\bfront[ -]?end[^.;]{0,30}\\bcode\\b"]
+    "patterns": ["\\b(?:write|writing|build|building|develop|developing)[^.;]{0,50}\\bfront[ -]?end[^.;]{0,30}\\bcode\\b", "\\b(?:write|writing|build|building|develop|developing|maintain|maintaining)[^.;]{0,80}\\bfront[ -]?end (?:platform )?(?:components?|services?)\\b", "\\b(?:develop|developing|maintain|maintaining)[^.;]{0,80}\\bfront[ -]?end and back[ -]?end (?:platform )?(?:components?|services?)\\b"]
   },
   {
     "name": "development infrastructure",
@@ -21279,7 +21402,7 @@
   {
     "name": "software project estimation",
     "category": "business",
-    "aliases": ["software estimation", "development estimation", "engineering estimation"],
+    "aliases": ["software estimation", "development estimation", "engineering estimation", "work estimation"],
     "patterns": ["\\bscope work into milestones with (?:reasonable )?estimates\\b", "\\bprovide realistic estimates\\b", "\\b(?:analy[sz]e requirements,? )?(?:break down tasks,? and )?estimate effort\\b"]
   },
   {
@@ -21291,7 +21414,8 @@
   {
     "name": "code quality",
     "category": "technical",
-    "aliases": ["software code quality", "high-quality code", "high quality code", "clean code"]
+    "aliases": ["software code quality", "high-quality code", "high quality code", "clean code"],
+    "patterns": ["\\bcode reviews? to enforce quality\\b"]
   },
   {
     "name": "technical standards",
@@ -21327,8 +21451,8 @@
   {
     "name": "ai output validation",
     "category": "technical",
-    "aliases": ["ai result validation", "ai results validation", "validating ai results", "validating ai-generated code", "validating ai generated code"],
-    "patterns": ["\\bai tools?[^.;]{0,120}\\bvalidat(?:e|es|ed|ing) (?:their|the) results?\\b"]
+    "aliases": ["ai result validation", "ai results validation", "ai output validation", "validating ai outputs", "validating ai results", "validating ai-generated code", "validating ai generated code"],
+    "patterns": ["\\bai(?:[ -]enabled)? tools?[^.;]{0,160}\\bvalidat(?:e|es|ed|ing) (?:their |the )?(?:outputs?|results?)\\b"]
   },
   {
     "name": "frontend frameworks",
@@ -21472,7 +21596,7 @@
   {
     "name": "component design",
     "category": "technical",
-    "aliases": ["ui component design", "user interface component design", "react component design"]
+    "aliases": ["ui component design", "user interface component design", "react component design", "component architecture"]
   },
   {
     "name": "data access",
@@ -21585,7 +21709,7 @@
     "name": "customer issue resolution",
     "category": "customer_support",
     "aliases": ["customer issue resolution", "resolution of customer issues", "resolve complex customer issues", "resolving complex customer issues"],
-    "patterns": ["\\bend[ -]to[ -]end resolution of (?:complex,? )?(?:high[ -]impact )?customer issues\\b"]
+    "patterns": ["\\bend[ -]to[ -]end resolution of (?:complex,? )?(?:high[ -]impact )?customer issues\\b", "\\btroubleshoot(?:ing)? (?:high[ -]priority )?customer issues\\b"]
   },
   {
     "name": "technical investigation",
@@ -21596,6 +21720,34 @@
     "name": "product improvement",
     "category": "business",
     "aliases": ["product improvements", "product improvement recommendation", "product improvement recommendations", "product enhancement recommendation", "product enhancement recommendations"]
+  },
+  {
+    "name": "race condition debugging",
+    "category": "technical",
+    "aliases": ["race condition debugging", "race condition diagnosis", "race conditions"],
+    "patterns": ["\\b(?:diagnos(?:e|ing)|debug(?:ging)?|resolv(?:e|ing)) [^.;]{0,80}race conditions?\\b"]
+  },
+  {
+    "name": "database indexing",
+    "category": "technical",
+    "aliases": ["database indexes", "database indices", "sql indexes", "index design"],
+    "patterns": ["\\bcreat(?:e|es|ed|ing) (?:database |sql )?indexes\\b"]
+  },
+  {
+    "name": "database normalization",
+    "category": "technical",
+    "aliases": ["database normalisation", "normalized database schemas", "normalised database schemas", "normalized schemas", "normalised schemas"]
+  },
+  {
+    "name": "email processing",
+    "category": "technical",
+    "aliases": ["email parsing", "email parsers", "email processing tools", "inbound email processing"]
+  },
+  {
+    "name": "document data extraction",
+    "category": "technical",
+    "aliases": ["document extraction", "document data extraction workflows", "document/ocr data extraction", "document ocr extraction"],
+    "patterns": ["\\bdocument(?:/ocr| and ocr)? data extraction workflows?\\b"]
   }
 
 ]

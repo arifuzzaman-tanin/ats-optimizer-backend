@@ -54,6 +54,12 @@ MAGNET_FORENSICS_JOB = Path(__file__).with_name("fixtures").joinpath(
 AZURE_INTEGRATION_JOB = Path(__file__).with_name("fixtures").joinpath(
     "azure_integration_developer.txt"
 ).read_text(encoding="utf-8")
+ALBERTA_FULL_STACK_JOB = Path(__file__).with_name("fixtures").joinpath(
+    "alberta_full_stack_developer.txt"
+).read_text(encoding="utf-8")
+REMARCABLE_FULL_STACK_JOB = Path(__file__).with_name("fixtures").joinpath(
+    "remarcable_full_stack_software_engineer.txt"
+).read_text(encoding="utf-8")
 
 DOTNET_SOLUTIONS_ARCHITECT_JOB = """
 Position Summary
@@ -338,6 +344,30 @@ Communication skills. Problem-solving skills. Active listening skills.
 Patience and empathy. Attention to detail. Teamwork. Time management skills.
 """
 
+SENIOR_CUSTOMER_CENTERED_DOTNET_JOB = """
+Duties and Responsibilities
+Apply Customer-Centered Design and Customer-Centered Problem Solving. Build
+customer-centered full-stack applications with C#, .NET, SQL Server,
+Blazor, Visual Studio, RESTful and SOAP APIs. Apply secure coding, privacy,
+vulnerability remediation, dependency management, and appropriate access
+controls throughout the SDLC. Use AI agents for spec-driven development (SDD),
+reusable AI skill building, prompt engineering, code generation, automated code
+review, test generation, documentation support, and ticket triage.
+
+Design multi-tier and distributed application architecture with relational data
+modeling and backward compatibility. Use query tuning and code optimization to
+reduce API latency and accelerate data pipeline processing. Perform root-cause
+analysis, work estimation, risk and dependency management, knowledge sharing,
+mentoring, and formal or informal training.
+
+Preferred Capabilities
+Build Azure-native applications with CI/CD, security, monitoring, and
+observability. Design ETL/ELT data pipelines, lakehouse and medallion
+architecture with Snowflake or Databricks. Apply data mapping, data dictionaries,
+and end-to-end data lineage. Manage image repositories and content tags, and
+automatically validate media files.
+"""
+
 
 class ExtractionTests(unittest.TestCase):
     def test_anthropic_inference_role_extracts_inference_and_fleet_skills(self):
@@ -385,6 +415,30 @@ class ExtractionTests(unittest.TestCase):
         self.assertTrue(expected.issubset(skills), expected - skills)
         self.assertNotIn("unlimited pto", skills)
 
+    def test_customer_centered_dotnet_job_extracts_ai_data_and_security_skills(self):
+        skills = set(extract_skills(
+            SENIOR_CUSTOMER_CENTERED_DOTNET_JOB, source="job_description"
+        ))
+        expected = {
+            ".net", "access control", "ai agents", "ai skill development",
+            "automated code review", "automated test generation", "backward compatibility",
+            "blazor", "c#", "ci/cd", "cloud native", "code generation",
+            "content tagging", "customer-centered design",
+            "customer-centered problem solving", "data dictionary", "data lineage", "data mapping",
+            "data pipeline development", "data privacy", "databricks",
+            "dependency management", "distributed systems", "elt", "etl",
+            "full stack development", "medallion architecture",
+            "media asset management", "media validation", "microsoft azure",
+            "microsoft sql server", "observability", "performance optimization",
+            "prompt engineering", "query performance optimization", "rest api",
+            "risk management", "root cause analysis", "snowflake", "soap",
+            "software architecture", "software development lifecycle",
+            "software project estimation", "spec-driven development",
+            "technical mentoring", "technical writing", "ticket management",
+            "visual studio", "vulnerability management",
+        }
+        self.assertTrue(expected.issubset(skills), expected - skills)
+
     def test_azure_integration_role_extracts_cloud_platform_and_delivery_skills(self):
         skills = set(extract_skills(AZURE_INTEGRATION_JOB, source="job_description"))
         expected = {
@@ -403,6 +457,31 @@ class ExtractionTests(unittest.TestCase):
             "production support", "release automation", "resilience engineering",
             "rest api", "root cause analysis", "software development",
             "software scalability", "source control", "terraform", "troubleshooting",
+        }
+        self.assertTrue(expected.issubset(skills), expected - skills)
+
+    def test_alberta_full_stack_role_extracts_platform_delivery_and_design_skills(self):
+        skills = set(extract_skills(ALBERTA_FULL_STACK_JOB, source="job_description"))
+        expected = {
+            ".net", "agile", "ai-assisted software development",
+            "ai output validation", "application maintenance", "automation",
+            "backend software development", "c#", "ci/cd", "cloud computing",
+            "cloud services development", "computer science fundamentals",
+            "cross-functional collaboration",
+            "data privacy", "debugging", "defect management", "devops",
+            "enterprise application development", "financial management systems",
+            "frontend software development", "full stack development",
+            "human-centered design", "incident response", "javascript", "nosql",
+            "payment systems", "problem solving", "process improvement",
+            "production support", "professional judgment", "react",
+            "relational database operations", "relational databases",
+            "requirements analysis", "service design", "software architecture",
+            "software design patterns", "software development",
+            "software development lifecycle", "software testing",
+            "software maintainability", "software reliability",
+            "software scalability", "sql", "stakeholder management", "teamwork",
+            "technical communication", "technical standards", "troubleshooting",
+            "vendor management",
         }
         self.assertTrue(expected.issubset(skills), expected - skills)
 
@@ -822,6 +901,31 @@ class ExtractionTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(skills), expected - skills)
         self.assertFalse({"natural", "rest"} & skills)
+
+    def test_remarcable_role_extracts_full_stack_database_and_integration_skills(self):
+        skills = set(extract_skills(
+            REMARCABLE_FULL_STACK_JOB, source="job_description"
+        ))
+        expected = {
+            "ai-assisted software development", "angular", "api development",
+            "asynchronous programming", "automated testing",
+            "backend software development", "background job processing", "claude",
+            "cloud infrastructure", "code generation", "code quality", "code review",
+            "component design", "containerization", "cursor",
+            "customer issue resolution", "data modeling", "data synchronization",
+            "database indexing", "database normalization", "database schema design",
+            "debugging", "django", "docker", "document data extraction",
+            "email processing", "fastapi", "feature engineering", "flask",
+            "frontend frameworks", "full stack development", "github copilot",
+            "graphql", "mysql", "ocr", "orm", "ownership",
+            "performance optimization", "postgresql", "production support", "python",
+            "query performance optimization", "race condition debugging", "react",
+            "relational databases", "rest api", "software architecture",
+            "software as a service", "software deployment", "software reliability",
+            "sql", "state management", "systems integration", "technical standards",
+            "terraform", "troubleshooting", "unit testing", "vue", "webhooks",
+        }
+        self.assertTrue(expected.issubset(skills), expected - skills)
 
     def test_magnet_terms_do_not_promote_unrelated_natural_cdk_or_access_language(self):
         skills = set(extract_skills(
