@@ -5,7 +5,10 @@ from time import perf_counter
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from dotenv import load_dotenv
 from werkzeug.exceptions import RequestEntityTooLarge
+
+load_dotenv()
 
 # PythonAnywhere deploys this repository as source rather than installing its
 # package. Put the src-layout package on the import path for every WSGI entry
@@ -15,7 +18,14 @@ SOURCE_ROOT = PROJECT_ROOT / "src"
 if SOURCE_ROOT.is_dir() and str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
 
-from ats_optimizer import ATSOptimizer, compare_skills, load_catalog
+from ats_optimizer import (
+    AIAnalysisError,
+    AIConfigurationError,
+    ATSOptimizer,
+    GeminiSkillAnalyzer,
+    compare_skills,
+    load_catalog,
+)
 
 # -------------------- Initialize Flask App --------------------
 app = Flask(__name__)
@@ -43,6 +53,7 @@ CORS(app, resources={
 # first user request in each worker.
 load_catalog()
 optimizer = ATSOptimizer()
+ai_optimizer = GeminiSkillAnalyzer()
 
 # -------------------- Utility Functions --------------------
 
@@ -82,6 +93,10 @@ def extract_skills_from_description():
 
         job_description = data['job_description'].strip()
         resume = data['resume'].strip()
+        scan_mode = data.get('scan_mode', 'quick')
+
+        if scan_mode not in {'quick', 'ai'}:
+            return jsonify({"error": "scan_mode must be 'quick' or 'ai'"}), 400
 
         if not job_description:
             return jsonify({"error": "Empty job description"}), 400
@@ -89,7 +104,8 @@ def extract_skills_from_description():
             return jsonify({"error": "Empty resume"}), 400
 
         analysis_started = perf_counter()
-        result = optimizer.analyze(
+        selected_optimizer = ai_optimizer if scan_mode == 'ai' else optimizer
+        result = selected_optimizer.analyze(
             resume=resume,
             job_description=job_description,
         )
@@ -101,6 +117,12 @@ def extract_skills_from_description():
 
     except RequestEntityTooLarge:
         raise
+    except AIConfigurationError:
+        app.logger.exception("AI skill analysis is not configured")
+        return jsonify({"error": "AI scan is not configured"}), 503
+    except AIAnalysisError:
+        app.logger.exception("AI skill analysis failed")
+        return jsonify({"error": "AI scan failed. Please try again."}), 502
     except Exception:
         app.logger.exception("Skill extraction failed")
         return jsonify({"error": "Skill extraction failed"}), 500

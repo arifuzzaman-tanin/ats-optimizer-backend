@@ -29,6 +29,7 @@ classifiers = [
 
 [project.optional-dependencies]
 pdf = ["pypdf>=5,<7"]
+ai = ["google-genai>=1.0,<2"]
 dev = ["build>=1.2", "twine>=6"]
 
 [project.urls]
