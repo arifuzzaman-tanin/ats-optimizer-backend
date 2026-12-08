@@ -45,6 +45,20 @@ print(result.matched_skills)
 print(result.missing_skills)
 ```
 
+## Use AI scan mode in the web API
+
+Install the application dependencies and configure Gemini only on the backend:
+
+```bash
+pip install -r requirements.txt
+set GOOGLE_API_KEY=your-key
+```
+
+`POST /extract_skills` accepts an optional `scan_mode` value of `quick` (the
+backward-compatible default) or `ai`. AI scans use `gemini-3.5-flash-lite` and
+an optional `GEMINI_TIMEOUT_MS` environment variable (default: `45000`). Never
+put `GOOGLE_API_KEY` in frontend environment files.
+
 Example output:
 
 ```text

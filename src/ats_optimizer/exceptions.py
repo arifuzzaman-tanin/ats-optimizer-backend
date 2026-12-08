@@ -20,3 +20,11 @@ class MissingOptionalDependencyError(ATSOptimizerError, ImportError):
 class DocumentReadError(ATSOptimizerError, OSError):
     """Raised when text cannot be extracted from a document."""
 
+
+class AIConfigurationError(ATSOptimizerError):
+    """Raised when AI analysis is requested without valid configuration."""
+
+
+class AIAnalysisError(ATSOptimizerError):
+    """Raised when the configured AI service cannot produce a valid analysis."""
+

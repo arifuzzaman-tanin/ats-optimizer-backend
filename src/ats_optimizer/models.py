@@ -35,6 +35,7 @@ class AnalysisResult:
     status: str
     skills: tuple[SkillMatch, ...]
     warning: str | None = None
+    skill_extraction_method: str = "curated_catalogue_with_context_and_aliases"
 
     @property
     def matched_skills(self) -> tuple[str, ...]:
@@ -68,7 +69,7 @@ class AnalysisResult:
             "total_matching_skills_in_resume": self.total_matching_skills,
             "skills": [skill.to_dict() for skill in self.skills],
             "comma_separated_missing_skills": ", ".join(self.missing_skills),
-            "skill_extraction_method": "curated_catalogue_with_context_and_aliases",
+            "skill_extraction_method": self.skill_extraction_method,
             "score_scope": (
                 "Recognized job skills evidenced in the resume; not an overall ATS score"
             ),

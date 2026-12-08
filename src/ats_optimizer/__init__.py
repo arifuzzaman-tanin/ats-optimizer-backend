@@ -1,9 +1,12 @@
 """Public API for the ATS Optimizer skill-coverage library."""
 
 from .analyzer import ATSOptimizer
+from .ai_analyzer import GeminiSkillAnalyzer
 from .documents import SUPPORTED_SUFFIXES, read_document
 from .exceptions import (
     ATSOptimizerError,
+    AIAnalysisError,
+    AIConfigurationError,
     DocumentReadError,
     InvalidInputError,
     MissingOptionalDependencyError,
@@ -24,8 +27,11 @@ __version__ = "0.1.1"
 __all__ = [
     "ATSOptimizer",
     "ATSOptimizerError",
+    "AIAnalysisError",
+    "AIConfigurationError",
     "AnalysisResult",
     "DocumentReadError",
+    "GeminiSkillAnalyzer",
     "InvalidInputError",
     "MissingOptionalDependencyError",
     "SUPPORTED_SUFFIXES",
